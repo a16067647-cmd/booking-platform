@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta name="theme-color" content="#0EA5E9">
+  <link rel="dns-prefetch" href="//telegram.org">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Booking</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #0EA5E9;
+      --primary-dark: #0284C7;
+      --bg: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text: #0F172A;
+      --text-secondary: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F172A;
+        --bg-card: #1E293B;
+        --text: #F1F5F9;
+        --text-secondary: #94A3B8;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    .subtitle { color: var(--text-secondary); font-size: 15px; margin-top: 2px; }
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .service-item:last-child { border-bottom: none; }
+    .service-name { font-weight: 600; font-size: 16px; }
+    .service-meta { color: var(--text-secondary); font-size: 14px; margin-top: 2px; }
+    .price { font-weight: 700; color: var(--primary); }
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .slot {
+      padding: 10px 14px;
+      background: #E0F2FE;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .slot:active { transform: scale(0.96); }
+    .slot.selected { background: var(--primary); color: white; transform: scale(1.02); }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      width: 100%;
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 8px;
+      transition: transform 0.1s ease, opacity 0.15s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .loading { opacity: 0.55; pointer-events: none; }
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 16px;
+      background: var(--bg-card);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <div class="logo" id="logo">B</div>
+      <div>
+        <h1 id="shop">Yuklanmoqda...</h1>
+        <div class="subtitle" id="profession"></div>
+      </div>
+    </div>
+
+    <div class="card" id="servicesCard">
+      <div style="font-weight:600;margin-bottom:8px;">Xizmatlar</div>
+      <div id="services"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">Sana</div>
+      <input type="date" id="date">
+      <div id="slots" class="slots"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">Izoh (ixtiyoriy)</div>
+      <textarea id="note" rows="2" placeholder="Masalan: soch rangini o‘zgartirish..." style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:15px;resize:none;"></textarea>
+    </div>
+
+    <div class="card" id="myBookingsCard" style="display:none;">
+      <div style="font-weight:600;margin-bottom:8px;">Mening bandlarim</div>
+      <div id="myBookings"></div>
+    </div>
+
+    <div class="card" id="galleryCard">
+      <div style="font-weight:600;margin-bottom:8px;">Galereya</div>
+      <div id="gallery" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+
+    <div class="card" id="adminPanel" style="display:none;">
+      <div style="font-weight:700;font-size:18px;margin-bottom:12px;">Super-admin · Arizalar</div>
+      <div id="adminPanelContent">Yuklanmoqda...</div>
+    </div>
+
+    <div class="card" id="specialistPanel" style="display:none;">
+      <div style="font-weight:600;margin-bottom:12px;">Mutaxassis paneli</div>
+      <div id="panelContent">Yuklanmoqda...</div>
+      <button class="btn" id="downloadQRButton" style="margin-top:12px;">QR kod yuklab olish</button>
+      <div style="margin-top:12px;">
+        <label style="font-size:14px;">Galereyaga rasm qo‘shish</label>
+        <input type="file" id="photoInput" accept="image/*" style="margin-top:6px;width:100%;">
+        <button class="btn" id="uploadPhotoButton" style="margin-top:8px;">Yuklash</button>
+      </div>
+    </div>
+
+    <button class="btn" id="tezBron" style="margin-bottom:8px;background:#0284C7">Tez bron (eng yaqin)</button>
+    <button class="btn" id="bookBtn" disabled>Bron qilish</button>
+    <button class="btn" id="panelBtn" style="background:#64748B;margin-top:8px;display:none;">Panel</button>
+  </div>
+
+  <script src="/webapp/app.js"></script>
+</body>
+</html>

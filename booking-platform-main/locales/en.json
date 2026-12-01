@@ -1,0 +1,20 @@
+{
+  "welcome": "Welcome!",
+  "choose_language": "Choose language:",
+  "open_app": "Open",
+  "welcome_specialist": "Welcome to {shop}!\n\nTap the button below to see services and available times.",
+  "invalid_link": "Invalid or expired link.",
+  "language_set": "Language updated.",
+  "main_menu": "Main menu",
+  "i_am_specialist": "I am a specialist",
+  "application_pending": "Your application was submitted and is waiting for admin approval.",
+  "application_approved": "Your business is approved and can now receive bookings.",
+  "onboarding_profession": "Choose your profession or type it:",
+  "onboarding_shop_name": "Enter shop name / your name:",
+  "onboarding_done": "Done! Customers can now book via your QR code.",
+  "booking_pending": "Request sent. Waiting for specialist confirmation.",
+  "booking_accepted": "Your booking is confirmed!",
+  "booking_declined": "Sorry, no availability at this time. Please choose another time.",
+  "error_generic": "An error occurred. Please try again.",
+  "currency": "{amount} so'm"
+}

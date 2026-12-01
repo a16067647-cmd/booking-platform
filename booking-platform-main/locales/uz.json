@@ -1,0 +1,20 @@
+{
+  "welcome": "Xush kelibsiz!",
+  "choose_language": "Tilni tanlang:",
+  "open_app": "Ochish",
+  "welcome_specialist": "{shop} ga xush kelibsiz!\n\nXizmatlar va bo'sh vaqtlarni ko'rish uchun quyidagi tugmani bosing.",
+  "invalid_link": "Havola noto'g'ri yoki muddati o'tgan.",
+  "language_set": "Til o'zgartirildi.",
+  "main_menu": "Asosiy menyu",
+  "i_am_specialist": "Men mutaxassisman",
+  "application_pending": "Arizangiz yuborildi va administrator tasdig‘ini kutmoqda.",
+  "application_approved": "Biznesingiz tasdiqlandi va bronlarni qabul qilishi mumkin.",
+  "onboarding_profession": "Kasbingizni tanlang yoki yozing:",
+  "onboarding_shop_name": "Do'kon / ismni kiriting:",
+  "onboarding_done": "Tayyor! Endi mijozlaringiz sizning QR kodingiz orqali keladi.",
+  "booking_pending": "So'rov yuborildi. Mutaxassis tasdiqlashini kuting.",
+  "booking_accepted": "Bandingiz tasdiqlandi!",
+  "booking_declined": "Afsuski, bu vaqtda bo'sh emas. Boshqa vaqt tanlang.",
+  "error_generic": "Xatolik yuz berdi. Qayta urinib ko'ring.",
+  "currency": "{amount} so'm"
+}
