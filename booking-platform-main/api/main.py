@@ -21,7 +21,7 @@ from bot.main import bot, dp, setup_webhook
 from core.config import settings
 from core.security import create_session_token, verify_telegram_init_data
 from core.scheduler import start_scheduler, stop_scheduler
-from db.models import Specialist, User
+from db.models import Base, Specialist, User
 from db.session import AsyncSessionLocal, engine
 
 logging.basicConfig(level=logging.INFO)
@@ -62,6 +62,14 @@ def run_database_migrations() -> None:
 async def lifespan(app: FastAPI):
     settings.validate_production_secrets()
     run_database_migrations()
+    # Alembic can report a revision as already applied even when a previous
+    # interrupted/manual deployment left tables missing. create_all is
+    # non-destructive: it creates missing tables and leaves existing tables
+    # untouched. This guarantees the ORM's core tables exist before webhook
+    # updates can reach handlers.
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    logger.info("Database schema presence check completed")
     logger.info("Starting Booking Platform")
     start_scheduler()
     if settings.bot_token and settings.webhook_secret and settings.base_url.startswith("https://"):
