@@ -75,14 +75,6 @@ app.include_router(specialist_router)
 app.include_router(admin_router)
 
 
-@app.get("/", include_in_schema=False)
-async def root():
-    """Root path used by Render health probes and public URL visits.
-    Redirects browsers to the Mini App; returns JSON for API clients."""
-    from fastapi.responses import RedirectResponse, JSONResponse
-    return RedirectResponse(url="/webapp/", status_code=302)
-
-
 @app.get("/api/config")
 async def public_config():
     return {"max_booking_days": settings.max_booking_days, "timezone": settings.timezone}

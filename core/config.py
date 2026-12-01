@@ -27,6 +27,19 @@ class Settings(BaseSettings):
     max_upload_bytes: int = 5 * 1024 * 1024
     redis_url: str = ""  # optional, e.g. redis://localhost:6379/0 or rediss://...
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        """Accept standard Render/Postgres URLs and adapt them to async SQLAlchemy."""
+        if not isinstance(value, str):
+            return value
+        value = value.strip()
+        if value.startswith("postgres://"):
+            return "postgresql+asyncpg://" + value[len("postgres://"):]
+        if value.startswith("postgresql://"):
+            return "postgresql+asyncpg://" + value[len("postgresql://"):]
+        return value
+
     @field_validator("max_booking_days")
     @classmethod
     def validate_booking_days(cls, value: int) -> int:

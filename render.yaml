@@ -1,43 +1,31 @@
-
+# Render Blueprint for Booking Platform
+# Connect this service to an existing Render PostgreSQL database.
 services:
   - type: web
-    name: booking-platform
+    name: booking-platform-dl13
     runtime: python
     plan: free
-
     buildCommand: pip install -r requirements.txt
-
-    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
-
+    startCommand: alembic upgrade head && uvicorn api.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /health
-
     envVars:
       - key: APP_ENV
         value: production
-
       - key: BASE_URL
         value: https://booking-platform-dl13.onrender.com
-
       - key: TIMEZONE
         value: Asia/Tashkent
-
       - key: BOT_TOKEN
         sync: false
-
       - key: BOT_USERNAME
         sync: false
-
-      - key: DATABASE_URL
-        sync: false
-
-      - key: JWT_SECRET
-        sync: false
-
       - key: WEBHOOK_SECRET
         sync: false
-
+      - key: JWT_SECRET
+        sync: false
       - key: BACKUP_ENCRYPTION_KEY
         sync: false
-
       - key: SUPER_ADMIN_IDS
+        sync: false
+      - key: DATABASE_URL
         sync: false

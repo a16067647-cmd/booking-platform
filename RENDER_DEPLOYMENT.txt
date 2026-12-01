@@ -1,0 +1,36 @@
+BOOKING PLATFORM — RENDER DEPLOYMENT
+
+This project uses PostgreSQL features (UUID columns, PostgreSQL upserts, and exclusion constraints). Do not switch DATABASE_URL to SQLite: important booking features and the migration are PostgreSQL-specific. You do NOT need Supabase. Use the PostgreSQL database already attached to your Render account.
+
+WHAT THIS PACKAGE FIXES
+- Accepts Render's normal postgres:// or postgresql:// DATABASE_URL and converts it to the asyncpg SQLAlchemy URL automatically.
+- Adds a Render Blueprint file.
+- Runs Alembic migrations before starting the web service.
+- Starts exactly one Uvicorn worker because the scheduler runs inside the app process.
+
+REQUIRED RENDER ENVIRONMENT VARIABLES
+APP_ENV=production
+BASE_URL=https://booking-platform-dl13.onrender.com
+TIMEZONE=Asia/Tashkent
+BOT_TOKEN=<your Telegram bot token>
+BOT_USERNAME=<username without @>
+WEBHOOK_SECRET=<random secret, at least 32 characters>
+JWT_SECRET=<random secret, at least 32 characters>
+BACKUP_ENCRYPTION_KEY=<exactly 64 hexadecimal characters>
+SUPER_ADMIN_IDS=<your numeric Telegram user ID>
+DATABASE_URL=<Render PostgreSQL Internal Database URL, copied from the database page>
+
+IMPORTANT
+- Enter secret values only in Render Environment settings. Never put them in GitHub or this file.
+- The DATABASE_URL must point to a real PostgreSQL database. SQLite is not supported by this project as currently implemented.
+- The first startup runs `alembic upgrade head`. Review the database and take a backup first if it contains existing production data.
+- The Render Blueprint describes the web service; it does not create a new database. Keep and use your existing Render PostgreSQL database.
+- The /health endpoint checks the database, so a healthy status confirms the app can reach PostgreSQL. It does not by itself prove that Telegram messages are being processed.
+
+DEPLOY
+1. Replace the files in your GitHub repository with this package's contents, preserving the repository root layout.
+2. Commit and push the changes.
+3. In the existing Render web service, confirm the environment variables above.
+4. Deploy the latest commit. Do not create a duplicate service if the current Render service already exists.
+5. Check the deploy logs for a successful Alembic migration, Uvicorn startup, and Telegram webhook registration.
+6. Open the Telegram bot and send /start.
