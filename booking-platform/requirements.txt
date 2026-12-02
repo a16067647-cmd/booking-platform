@@ -16,3 +16,4 @@ qrcode[pil]>=7.4.2,<9.0
 cryptography>=44.0.1,<47.0
 python-dotenv>=1.0.1,<2.0
 psycopg[binary]>=3.2
+aiosqlite>=0.20.0,<1.0

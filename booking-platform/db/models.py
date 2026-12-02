@@ -2,7 +2,7 @@ from sqlalchemy import (
     Column, Integer, BigInteger, String, Text, Boolean, DateTime, ForeignKey, 
     Numeric, JSON, Index, UniqueConstraint, CheckConstraint, text
 )
-from sqlalchemy.dialects.postgresql import UUID, ARRAY
+from sqlalchemy import Uuid as UUID
 from sqlalchemy.orm import relationship
 from datetime import datetime
 import uuid

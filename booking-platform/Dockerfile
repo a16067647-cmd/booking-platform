@@ -11,7 +11,7 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY --chown=appuser:appuser . .
-RUN mkdir -p /app/webapp/uploads && chown -R appuser:appuser /app
+RUN mkdir -p /app/webapp/uploads /app/data && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8000

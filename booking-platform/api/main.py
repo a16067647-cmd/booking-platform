@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
-from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as pg_insert
 
 from api.routers.booking import router as booking_router
 from api.routers.admin import router as admin_router
@@ -61,7 +61,8 @@ def run_database_migrations() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings.validate_production_secrets()
-    run_database_migrations()
+    if settings.database_url.startswith("postgresql"):
+        run_database_migrations()
     # Alembic can report a revision as already applied even when a previous
     # interrupted/manual deployment left tables missing. create_all is
     # non-destructive: it creates missing tables and leaves existing tables

@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     bot_username: str = ""
     webhook_secret: str = ""
     webhook_path: str = "/webhook/telegram"
-    database_url: str = "postgresql+asyncpg://localhost/booking"
+    database_url: str = "sqlite+aiosqlite:///./data/booking.db"
     jwt_secret: str = "local-development-only-change-me-32chars"
     backup_encryption_key: str = ""
     super_admin_ids: str = ""
@@ -85,8 +85,8 @@ class Settings(BaseSettings):
                 raise RuntimeError("WEBHOOK_SECRET must be at least 32 characters in production")
             if not self.bot_username or not re.fullmatch(r"[A-Za-z0-9_]{5,32}", self.bot_username) or not self.base_url.startswith("https://") or "your-domain.example" in self.base_url or "localhost" in self.base_url:
                 raise RuntimeError("BOT_USERNAME and an HTTPS BASE_URL are required in production")
-            if not self.database_url.startswith("postgresql+asyncpg://") or "@host:" in self.database_url or "localhost" in self.database_url:
-                raise RuntimeError("DATABASE_URL must be a real PostgreSQL async connection URL in production")
+            if not self.database_url.startswith("sqlite+aiosqlite:///"):
+                raise RuntimeError("DATABASE_URL must be a sqlite+aiosqlite:/// URL in this deployment")
             if not re.fullmatch(r"[0-9a-fA-F]{64}", self.backup_encryption_key):
                 raise RuntimeError("BACKUP_ENCRYPTION_KEY must be 32 random bytes encoded as 64 hexadecimal characters")
 
